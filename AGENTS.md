@@ -1,13 +1,40 @@
 # Agent Coding Standards for linkshortenerpro
 
 
+
 This document defines the coding standards and best practices for LLM agents contributing to the `linkshortenerpro` project. Each agent instruction must be separated into its own markdown file in the `/docs` directory, focused on a specific topic or area.
+
+## Documentation-First Coding Workflow
+
+**Before generating any code or making changes, all agents and contributors MUST:**
+
+1. **Identify and read all relevant documentation files in the `/docs` directory** that apply to the task (e.g., [Authentication Standards](docs/auth-standards.md), [UI Component Standards](docs/ui-guidelines.md)).
+2. **Follow all guidelines and standards specified in those files** when implementing features, fixing bugs, or refactoring code.
+3. **If a guideline in `/docs` conflicts with general standards, the `/docs` file takes precedence.**
+4. **Document any deviations** from these standards in the relevant `/docs` file and reference the change in this AGENTS.md.
+
+**Checklist for Agents (MANDATORY before code generation):**
+- [ ] Have you read all relevant `/docs/*.md` files for your task?
+- [ ] Are you following the standards in `docs/auth-standards.md` and `docs/ui-guidelines.md` where applicable?
+- [ ] If you need clarification or must deviate, have you updated the relevant `/docs` file and referenced it here?
+
+Failure to follow this workflow will result in non-compliant contributions.
 
 ## Agent Instruction Reference
 - [Authentication Standards](docs/auth-standards.md)
 - [UI Component Standards](docs/ui-guidelines.md)
 
 AlWAYS refer to relevant .md file Before generating any code: 
+
+## 0. Middleware Usage Warning
+
+**Never use `middleware.ts` in this project.**
+
+- `middleware.ts` is deprecated in the version of Next.js used here (see `package.json`).
+- Instead, always use `proxy.ts` for any middleware or edge logic.
+- Any agent or contributor using or suggesting `middleware.ts` will be considered out of compliance with project standards.
+
+---
 
 ## 1. General Guidelines
 - **Language:** All code must be written in TypeScript.
