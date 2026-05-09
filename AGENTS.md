@@ -59,7 +59,11 @@ AlWAYS refer to relevant .md file Before generating any code:
 - Name files descriptively, e.g., `database-standards.md`, `ui-guidelines.md`, `api-design.md`.
 - Begin each file with a summary of its scope and intended audience.
 
+
 ## 10. Review & Contribution
+- **Branching:** Before working on any feature, always create a new branch named with the feature and a short description.
+- **Pull Requests:** Before merging, create a Pull Request (PR) for the branch.
+- **Code Review:** Ensure every PR is reviewed and approved before merging.
 - All code must pass lint, type-check, and tests before merging.
 - Document any deviations from these standards in the relevant `/docs` file.
 
